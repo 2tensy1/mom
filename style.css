@@ -1,0 +1,808 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap');
+
+:root {
+    --фон: #f8f1e9;
+    --светлый: #fffaf5;
+    --розовый: #e8c9c4;
+    --розовый-тёмный: #c78f8b;
+    --бордовый: #70464a;
+    --золото: #b99a69;
+    --текст: #554345;
+    --приглушённый: #927d78;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--фон);
+    color: var(--текст);
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+}
+
+button, a {
+    font: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--розовый);
+    color: var(--бордовый);
+}
+
+/* Полоса прокрутки */
+
+.полоса-прокрутки {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: var(--золото);
+    z-index: 1000;
+}
+
+/* Свечение курсора */
+
+.свечение-курсора {
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(220, 180, 170, 0.13), transparent 70%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+}
+
+/* Лепестки */
+
+.лепестки {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 20;
+}
+
+.лепесток {
+    position: absolute;
+    top: -30px;
+    color: #d7a8a5;
+    opacity: 0.65;
+    animation: падение linear forwards;
+}
+
+@keyframes падение {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(110vh) rotate(500deg);
+        opacity: 0;
+    }
+}
+
+/* Общие элементы */
+
+.раздел {
+    padding: 120px 24px;
+    position: relative;
+}
+
+.ограничитель {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.надпись-сверху {
+    color: var(--золото);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+}
+
+h1 em, h2 em {
+    color: var(--розовый-тёмный);
+    font-weight: 400;
+}
+
+h2 {
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.05;
+}
+
+.золотая-линия {
+    width: 65px;
+    height: 1px;
+    background: var(--золото);
+    margin: 30px auto;
+}
+
+/* Кнопки */
+
+.кнопка {
+    border: 1px solid var(--золото);
+    background: transparent;
+    color: var(--бордовый);
+    padding: 16px 27px;
+    border-radius: 2px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: 0.35s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.кнопка:hover {
+    background: var(--бордовый);
+    color: white;
+    border-color: var(--бордовый);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(112, 70, 74, 0.15);
+}
+
+.кнопка span {
+    font-size: 17px;
+}
+
+/* Заставка */
+
+.заставка {
+    position: fixed;
+    inset: 0;
+    background: var(--фон);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.заставка.скрыта {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.узор {
+    position: absolute;
+    font-size: 200px;
+    color: rgba(199, 143, 139, 0.12);
+    pointer-events: none;
+}
+
+.узор-левый {
+    left: -40px;
+    top: 10%;
+    transform: rotate(-25deg);
+}
+
+.узор-правый {
+    right: -40px;
+    bottom: 5%;
+    transform: rotate(25deg);
+}
+
+.конверт {
+    width: 230px;
+    height: 155px;
+    position: relative;
+    margin-bottom: 40px;
+    cursor: pointer;
+    perspective: 700px;
+}
+
+.конверт-лицо {
+    position: absolute;
+    inset: 0;
+    background: #e7c7c1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    border: 1px solid #d6ada7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+}
+
+.конверт-лицо::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, transparent 49.5%, rgba(255,255,255,0.3) 50%, transparent 50.5%);
+}
+
+.печать {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--бордовый);
+    color: #fff4ed;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    z-index: 4;
+    box-shadow: 0 4px 12px #70464a44;
+}
+
+.конверт-крышка {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #d9b2ad;
+    clip-path: polygon(0 0, 50% 65%, 100% 0);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 5;
+}
+
+.конверт.открыт .конверт-крышка {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.письмо-в-конверте {
+    position: absolute;
+    left: 10%;
+    top: 15%;
+    width: 80%;
+    height: 75%;
+    background: var(--светлый);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--бордовый);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    transition: transform 1s ease;
+    z-index: 2;
+}
+
+.конверт.открыт .письмо-в-конверте {
+    transform: translateY(-80px);
+}
+
+.подпись-заставки {
+    color: var(--приглушённый);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 25px;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.кнопка-заставки {
+    background: var(--светлый);
+}
+
+/* Основное содержимое */
+
+.основное-содержимое {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.2s ease;
+}
+
+.основное-содержимое.показано {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Главный экран */
+
+.главный-экран {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px max(8%, 30px);
+    position: relative;
+    overflow: hidden;
+}
+
+.главный-текст {
+    max-width: 530px;
+    position: relative;
+    z-index: 2;
+}
+
+.главный-текст h1 {
+    font-size: clamp(70px, 9vw, 120px);
+    line-height: 0.9;
+    color: var(--бордовый);
+}
+
+.главный-текст .золотая-линия {
+    margin: 35px 0;
+}
+
+.главное-поздравление {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--приглушённый);
+    max-width: 410px;
+    margin-bottom: 35px;
+}
+
+.главный-цветок {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.круг-цветка {
+    width: min(390px, 35vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(185, 154, 105, 0.5);
+    display: grid;
+    place-items: center;
+    position: relative;
+    animation: плавание 6s ease-in-out infinite;
+}
+
+.круг-цветка::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(199, 143, 139, 0.45);
+    border-radius: 50%;
+}
+
+.цветок {
+    font-size: clamp(130px, 20vw, 230px);
+    color: var(--розовый-тёмный);
+    text-shadow: 0 15px 40px rgba(199, 143, 139, 0.2);
+}
+
+.маленькая-звезда {
+    position: absolute;
+    color: var(--золото);
+    font-size: 30px;
+}
+
+.звезда-один {
+    top: 10%;
+    right: 12%;
+}
+
+.звезда-два {
+    bottom: 14%;
+    left: 8%;
+}
+
+.звезда-три {
+    top: 45%;
+    right: -5%;
+    font-size: 50px;
+}
+
+.главный-декор {
+    position: absolute;
+    top: 12%;
+    right: 10%;
+    font-size: 55px;
+    color: var(--золото);
+    opacity: 0.5;
+}
+
+.подсказка-прокрутки {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: var(--приглушённый);
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.стрелка-вниз {
+    font-size: 20px;
+    margin-top: 8px;
+    animation: движение-стрелки 1.5s infinite;
+}
+
+@keyframes движение-стрелки {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+@keyframes плавание {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+/* Благодарность */
+
+.благодарность {
+    background: var(--светлый);
+    text-align: center;
+}
+
+.карточки-благодарности {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 75px;
+}
+
+.карточка {
+    padding: 45px 30px;
+    border: 1px solid rgba(185, 154, 105, 0.35);
+    background: rgba(248, 241, 233, 0.45);
+    transition: 0.4s ease;
+}
+
+.карточка:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(112, 70, 74, 0.08);
+    background: #fff;
+}
+
+.значок {
+    font-size: 37px;
+    color: var(--розовый-тёмный);
+    margin-bottom: 25px;
+}
+
+.карточка h3 {
+    font-size: 30px;
+    color: var(--бордовый);
+    margin-bottom: 15px;
+}
+
+.карточка p {
+    color: var(--приглушённый);
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* Письмо */
+
+.письмо {
+    background: #f3e8df;
+}
+
+.лист-письма {
+    max-width: 790px;
+    margin: auto;
+    background: var(--светлый);
+    padding: 90px 100px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 25px 80px rgba(112, 70, 74, 0.08);
+}
+
+.лист-письма h2 {
+    color: var(--бордовый);
+}
+
+.текст-письма {
+    text-align: left;
+    margin-top: 45px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 22px;
+    line-height: 1.8;
+    color: #725d5a;
+}
+
+.текст-письма p {
+    margin-bottom: 22px;
+}
+
+.подпись-письма {
+    color: var(--бордовый);
+    font-size: 28px;
+    margin-top: 35px;
+}
+
+.подпись-письма span {
+    color: var(--розовый-тёмный);
+}
+
+.подпись-снизу {
+    margin-top: 45px;
+    text-align: right;
+    color: var(--золото);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 22px;
+    font-style: italic;
+}
+
+.уголок {
+    position: absolute;
+    font-size: 50px;
+    color: rgba(185, 154, 105, 0.5);
+}
+
+.уголок-левый {
+    top: 20px;
+    left: 25px;
+}
+
+.уголок-правый {
+    bottom: 20px;
+    right: 25px;
+    transform: rotate(180deg);
+}
+
+/* Пожелание */
+
+.пожелание {
+    background: var(--бордовый);
+    color: var(--светлый);
+    text-align: center;
+    overflow: hidden;
+}
+
+.пожелание-фон {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.07), transparent 25%),
+        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06), transparent 25%);
+}
+
+.пожелание-текст {
+    max-width: 700px;
+    margin: auto;
+    position: relative;
+}
+
+.пожелание h2 {
+    color: var(--светлый);
+    margin-bottom: 25px;
+}
+
+.пожелание h2 em {
+    color: #e9c4bd;
+}
+
+.пожелание-текст > p:last-child {
+    color: #e8d5d0;
+    font-size: 13px;
+    line-height: 2;
+    max-width: 500px;
+    margin: auto;
+}
+
+.сердце {
+    font-size: 45px;
+    color: #e9c4bd;
+    margin-bottom: 25px;
+}
+
+/* Финал */
+
+.финал {
+    min-height: 85vh;
+    background: var(--светлый);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.финал-содержимое {
+    max-width: 700px;
+}
+
+.финал h2 {
+    color: var(--бордовый);
+    margin-bottom: 20px;
+}
+
+.финал-содержимое > p:not(.надпись-сверху) {
+    color: var(--приглушённый);
+    margin-bottom: 35px;
+}
+
+.финальная-роза {
+    font-size: 65px;
+    color: var(--розовый-тёмный);
+    margin-bottom: 25px;
+    animation: вращение 15s linear infinite;
+}
+
+@keyframes вращение {
+    to { transform: rotate(360deg); }
+}
+
+.кнопка-финал {
+    background: var(--бордовый);
+    color: white;
+    border-color: var(--бордовый);
+}
+
+.кнопка-финал:hover {
+    background: var(--розовый-тёмный);
+    border-color: var(--розовый-тёмный);
+}
+
+.счётчик-объятий {
+    color: var(--приглушённый);
+    font-size: 11px;
+    margin-top: 25px;
+    letter-spacing: 1px;
+}
+
+.счётчик-объятий strong {
+    color: var(--бордовый);
+}
+
+footer {
+    position: absolute;
+    bottom: 25px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--приглушённый);
+}
+
+footer span {
+    color: var(--розовый-тёмный);
+}
+
+/* Появление элементов */
+
+.появление {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.появление.видно {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Уведомление */
+
+.уведомление {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translate(-50%, 30px);
+    background: var(--бордовый);
+    color: white;
+    padding: 16px 25px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.4s ease;
+    z-index: 200;
+    white-space: nowrap;
+}
+
+.уведомление.показать {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Телефоны и планшеты */
+
+@media (max-width: 800px) {
+    .главный-экран {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 110px 25px 90px;
+        gap: 45px;
+    }
+
+    .главный-текст {
+        margin: auto;
+    }
+
+    .главный-текст .золотая-линия {
+        margin: 25px auto;
+    }
+
+    .главное-поздравление {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .круг-цветка {
+        width: 260px;
+    }
+
+    .цветок {
+        font-size: 150px;
+    }
+
+    .карточки-благодарности {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 45px;
+    }
+
+    .лист-письма {
+        padding: 65px 30px;
+    }
+
+    .текст-письма {
+        font-size: 20px;
+    }
+
+    .раздел {
+        padding: 85px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .главный-текст h1 {
+        font-size: 72px;
+    }
+
+    .подпись-заставки {
+        font-size: 18px;
+    }
+
+    .лист-письма {
+        padding: 60px 23px;
+    }
+
+    .лист-письма h2 {
+        font-size: 43px;
+    }
+
+    .текст-письма {
+        font-size: 19px;
+    }
+
+    .уголок {
+        font-size: 32px;
+    }
+
+    .уведомление {
+        font-size: 17px;
+        width: max-content;
+        max-width: 90%;
+    }
+}
+
+/* Если пользователь отключил анимации в настройках устройства */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
